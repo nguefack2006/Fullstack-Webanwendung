@@ -1,45 +1,163 @@
-@if (benutzer(); as konto) {
-    <h1>Willkommen, {{ konto.benutzerVorname }}!</h1>
+<svg class="symbol-bibliothek" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+        <symbol id="lager-logo" viewBox="0 0 48 48">
+            <path d="M24 3 44 14v21L24 46 4 35V14Z" fill="currentColor"/>
+            <path d="m4 14 20 11 20-11M24 25v21M14 8l20 11v9l-7 4v-9L7 12" fill="none" stroke="var(--farbe-weiss)" stroke-width="2" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="lager-paket" viewBox="0 0 24 24">
+            <path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5M12 12v10M7.5 4.5l9 5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="lager-bestand" viewBox="0 0 24 24">
+            <path d="M4 20v-6h3v6Zm6 0V10h3v10Zm6 0V6h3v14Z" fill="currentColor"/>
+            <path d="m3 10 6-5 5 2 6-5m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="lager-team" viewBox="0 0 24 24">
+            <circle cx="9" cy="7" r="3" fill="currentColor"/>
+            <circle cx="17" cy="8" r="2.5" fill="currentColor"/>
+            <path d="M2 21v-3a7 7 0 0 1 14 0v3Zm15-8a5 5 0 0 1 5 5v3h-4v-3a9 9 0 0 0-1.6-5Z" fill="currentColor"/>
+        </symbol>
+        <symbol id="lager-mail" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m4 6 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="lager-schloss" viewBox="0 0 24 24">
+            <rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="lager-auge" viewBox="0 0 24 24">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        </symbol>
+        <symbol id="lager-anmelden" viewBox="0 0 24 24">
+            <path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6M3 12h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+    </defs>
+</svg>
 
-    @if (konto.benutzerRolle === 'LAGERVERWALTER') {
-        <app-produkt-anlegen></app-produkt-anlegen>
-    }
+@if (lagermitarbeiter(); as konto) {
+    <section class="angemeldet">
+        <h1>Willkommen, {{ konto.lagermitarbeiterVorname }}!</h1>
 
-    <app-abmelden
-        (abgemeldet)="benutzer.set(null); formular.reset()"
-    ></app-abmelden>
+        @if (konto.lagermitarbeiterRolle === 'LAGERVERWALTER') {
+            <app-produkt-anlegen></app-produkt-anlegen>
+        }
+
+        <app-abmelden
+            (abgemeldet)="lagermitarbeiter.set(null); formular.reset()"
+        ></app-abmelden>
+    </section>
 } @else {
-    <h1>Anmelden</h1>
+    <main class="anmelde-seite">
+        <section class="einleitung" aria-labelledby="werbung-titel">
+            <div class="marke">
+                <svg aria-hidden="true"><use href="#lager-logo"></use></svg>
+                <span>Lagerverwaltung</span>
+            </div>
 
-    <form [formGroup]="formular" (ngSubmit)="anmelden()">
-        <div>
-            <label for="email">E-Mail-Adresse</label>
-            <input
-                id="email"
-                type="email"
-                autocomplete="username"
-                formControlName="benutzerEmail"
-                required
-            >
-        </div>
+            <h1 id="werbung-titel">
+                Ihre Waren.
+                <span>Immer im Blick.</span>
+            </h1>
+            <p class="untertitel">Effizient. Einfach. Digital.</p>
 
-        <div>
-            <label for="passwort">Passwort</label>
-            <input
-                id="passwort"
-                type="password"
-                autocomplete="current-password"
-                formControlName="benutzerPasswort"
-                required
-            >
-        </div>
+            <ul class="vorteile">
+                <li>
+                    <span class="vorteil-symbol">
+                        <svg aria-hidden="true"><use href="#lager-paket"></use></svg>
+                    </span>
+                    <div>
+                        <h2>Produkte verwalten</h2>
+                        <p>Alle Waren übersichtlich organisieren</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="vorteil-symbol">
+                        <svg aria-hidden="true"><use href="#lager-bestand"></use></svg>
+                    </span>
+                    <div>
+                        <h2>Bestände kontrollieren</h2>
+                        <p>Verfügbare Mengen auf einen Blick</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="vorteil-symbol">
+                        <svg aria-hidden="true"><use href="#lager-team"></use></svg>
+                    </span>
+                    <div>
+                        <h2>Prozesse optimieren</h2>
+                        <p>Für ein effizientes Lager</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
 
-        <button type="submit" [disabled]="formular.invalid || laedt()">
-            {{ laedt() ? 'Anmeldung läuft …' : 'Anmelden' }}
-        </button>
-    </form>
-}
+        <section class="anmeldekarte" aria-labelledby="anmelde-titel">
+            <header class="kartenkopf">
+                <svg class="kartenlogo" aria-hidden="true">
+                    <use href="#lager-logo"></use>
+                </svg>
+                <h2 id="anmelde-titel">Lagerverwaltung</h2>
+                <p>Willkommen zurück!</p>
+            </header>
 
-@if (fehler()) {
-    <p role="alert">{{ fehler() }}</p>
+            <form [formGroup]="formular" (ngSubmit)="anmelden()" [attr.aria-busy]="laedt()">
+                <div class="formularfeld">
+                    <label for="email">E-Mail</label>
+                    <div class="eingabefeld">
+                        <svg aria-hidden="true"><use href="#lager-mail"></use></svg>
+                        <input
+                            id="email"
+                            type="email"
+                            autocomplete="username"
+                            placeholder="name@beispiel.de"
+                            formControlName="lagermitarbeiterEmail"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="formularfeld">
+                    <label for="passwort">Passwort</label>
+                    <div class="eingabefeld">
+                        <svg aria-hidden="true"><use href="#lager-schloss"></use></svg>
+                        <input
+                            #passwortFeld
+                            id="passwort"
+                            type="password"
+                            autocomplete="current-password"
+                            placeholder="Passwort eingeben"
+                            formControlName="lagermitarbeiterPasswort"
+                            required
+                        >
+                        <button
+                            class="passwort-schalter"
+                            type="button"
+                            [attr.aria-label]="passwortFeld.type === 'password' ? 'Passwort anzeigen' : 'Passwort verbergen'"
+                            [attr.aria-pressed]="passwortFeld.type === 'text'"
+                            (click)="passwortFeld.type = passwortFeld.type === 'password' ? 'text' : 'password'"
+                        >
+                            <svg aria-hidden="true"><use href="#lager-auge"></use></svg>
+                        </button>
+                    </div>
+                </div>
+
+                @if (fehler()) {
+                    <p class="fehler" role="alert">{{ fehler() }}</p>
+                }
+
+                <button class="anmelden-button" type="submit" [disabled]="formular.invalid || laedt()">
+                    <span>{{ laedt() ? 'Anmeldung läuft …' : 'Anmelden' }}</span>
+                    <svg aria-hidden="true"><use href="#lager-anmelden"></use></svg>
+                </button>
+            </form>
+
+            <div class="trenner"><span>oder</span></div>
+
+            <p class="konto-hinweis">Haben Sie noch kein Konto?</p>
+            <a class="registrieren-button" routerLink="/registrierung">
+                <svg aria-hidden="true"><use href="#lager-team"></use></svg>
+                <span>Konto erstellen</span>
+            </a>
+        </section>
+    </main>
 }

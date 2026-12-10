@@ -41,7 +41,7 @@ export class ShowAllProdukt implements OnInit {
   }
 
   neueMenge = 0;
-  benutzerId: number | null = null;
+  lagermitarbeiterId: number | null = null;
 
   alleProdukteLaden() {
     this.http.get<Produkt[]>('/api/products', {

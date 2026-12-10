@@ -3,13 +3,13 @@ import { createReadinessHandler } from './controllers/readiness.controller';
 import { sequelize } from './config/postgres';
 import swaggerUi from 'swagger-ui-express';
 import { swaggerDocument } from './config/swagger';
-import benutzerRoutes from './routes/benutzer.routes';
+import lagermitarbeiterRoutes from './routes/lagermitarbeiter.routes';
 import produktRoutes from './routes/produkt.route';
 import stockRoutes from './routes/stock.route';
 import warenbewegungRoutes from './routes/warenbewegung.route';
 import statistikRoutes from './routes/statistik.route';
 import { sessionMiddleware } from './config/session';
-import { loadBenutzer } from './middlewares/authentifizierung';
+import { loadLagermitarbeiter } from './middlewares/authentifizierung';
 import journalRoutes from './routes/journal.route';
 const app = express(); 
 
@@ -25,9 +25,9 @@ app.use(
 app.use(express.json()); 
 
 app.use(sessionMiddleware);
-app.use(loadBenutzer);
+app.use(loadLagermitarbeiter);
 
-app.use('/api', benutzerRoutes);
+app.use('/api', lagermitarbeiterRoutes);
 app.use('/api/products', produktRoutes);
 app.use('/api/stock', stockRoutes);
 app.use('/api/products', warenbewegungRoutes);

@@ -1,0 +1,340 @@
+:host {
+    display: block;
+}
+
+.symbol-bibliothek {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.anmelde-seite {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 520px);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    min-height: 100svh;
+    padding: clamp(2rem, 5vw, 5rem);
+    background: var(--farbe-dunkel) url('/images/lagerhalle.png') center / cover no-repeat;
+}
+
+.anmelde-seite::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--farbe-dunkel) 94%, transparent) 0%,
+        color-mix(in srgb, var(--farbe-dunkel) 74%, transparent) 34%,
+        color-mix(in srgb, var(--farbe-dunkel) 12%, transparent) 66%,
+        color-mix(in srgb, var(--farbe-dunkel) 22%, transparent) 100%
+    );
+}
+
+.einleitung {
+    padding-top: 2rem;
+    color: var(--farbe-weiss);
+}
+
+.marke {
+    position: absolute;
+    top: 3rem;
+    left: clamp(2rem, 5vw, 5rem);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+.marke svg {
+    width: 3.5rem;
+    height: 3.5rem;
+    color: var(--farbe-primaer);
+}
+
+.einleitung h1 {
+    margin: 0;
+    font-size: clamp(2.8rem, 4.7vw, 4.75rem);
+    font-weight: 750;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+}
+
+.einleitung h1 span {
+    display: block;
+    color: var(--farbe-hell);
+}
+
+.untertitel {
+    margin: 1rem 0 2rem;
+    font-size: clamp(1.1rem, 1.7vw, 1.65rem);
+}
+
+.vorteile {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vorteile li {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.vorteil-symbol {
+    display: grid;
+    place-items: center;
+    flex: 0 0 4.25rem;
+    width: 4.25rem;
+    height: 4.25rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--farbe-primaer) 65%, transparent);
+}
+
+.vorteil-symbol svg {
+    width: 2.4rem;
+    height: 2.4rem;
+}
+
+.vorteile h2 {
+    margin: 0 0 0.3rem;
+    font-size: 1.25rem;
+}
+
+.vorteile p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.anmeldekarte {
+    width: 100%;
+    padding: 2.5rem;
+    border-radius: 1.65rem;
+    background: var(--farbe-weiss);
+    box-shadow: 0 1.5rem 5rem color-mix(in srgb, var(--farbe-dunkel) 35%, transparent);
+}
+
+.kartenkopf {
+    text-align: center;
+}
+
+.kartenlogo {
+    width: 4.5rem;
+    height: 4.5rem;
+    color: var(--farbe-primaer);
+}
+
+.kartenkopf h2 {
+    margin: 0.5rem 0;
+    font-size: 2rem;
+    letter-spacing: -0.025em;
+}
+
+.kartenkopf p {
+    margin: 0;
+    color: color-mix(in srgb, var(--farbe-dunkel) 82%, var(--farbe-weiss));
+    font-size: 1.05rem;
+}
+
+form {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+.formularfeld label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.eingabefeld {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.eingabefeld > svg {
+    position: absolute;
+    left: 1rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    pointer-events: none;
+}
+
+.eingabefeld input {
+    width: 100%;
+    height: 3.4rem;
+    padding: 0.8rem 3.25rem 0.8rem 3rem;
+    border: 1px solid color-mix(in srgb, var(--farbe-dunkel) 28%, var(--farbe-weiss));
+    border-radius: 0.65rem;
+    background: var(--farbe-hintergrund);
+    color: var(--farbe-dunkel);
+}
+
+.eingabefeld input::placeholder {
+    color: color-mix(in srgb, var(--farbe-dunkel) 82%, var(--farbe-weiss));
+}
+
+.eingabefeld input:focus {
+    outline: 2px solid var(--farbe-primaer);
+    outline-offset: 2px;
+}
+
+.passwort-schalter {
+    position: absolute;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--farbe-dunkel);
+    cursor: pointer;
+}
+
+.passwort-schalter svg {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+.anmelden-button,
+.registrieren-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    width: 100%;
+    min-height: 3.6rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.anmelden-button {
+    border: 0;
+    background: var(--farbe-primaer);
+    color: var(--farbe-weiss);
+    font-size: 1.25rem;
+    transition: background-color 150ms ease;
+}
+
+.anmelden-button:enabled:hover {
+    background: var(--farbe-akzent);
+}
+
+.anmelden-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.anmelden-button svg,
+.registrieren-button svg {
+    width: 1.45rem;
+    height: 1.45rem;
+}
+
+.passwort-schalter:focus-visible,
+.anmelden-button:focus-visible,
+.registrieren-button:focus-visible {
+    outline: 3px solid var(--farbe-hell);
+    outline-offset: 3px;
+}
+
+.trenner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0 1rem;
+    color: color-mix(in srgb, var(--farbe-dunkel) 82%, var(--farbe-weiss));
+}
+
+.trenner::before,
+.trenner::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: color-mix(in srgb, var(--farbe-dunkel) 20%, var(--farbe-weiss));
+}
+
+.konto-hinweis {
+    margin: 0 0 0.75rem;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.registrieren-button {
+    border: 1px solid color-mix(in srgb, var(--farbe-dunkel) 22%, var(--farbe-weiss));
+    background: var(--farbe-hintergrund);
+    color: var(--farbe-dunkel);
+    text-decoration: none;
+}
+
+.registrieren-button:hover {
+    background: color-mix(in srgb, var(--farbe-hell) 35%, var(--farbe-weiss));
+}
+
+.fehler {
+    margin: 0;
+    padding: 0.8rem;
+    border: 1px solid var(--farbe-dunkel);
+    border-radius: 0.65rem;
+    background: var(--farbe-hintergrund);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.angemeldet {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+@media (max-width: 950px) {
+    .anmelde-seite {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 2rem;
+        padding: 2rem 1.25rem;
+    }
+
+    .einleitung {
+        width: min(100%, 520px);
+        padding-top: 0;
+    }
+
+    .marke {
+        position: static;
+        margin-bottom: 2rem;
+        font-size: 1.35rem;
+    }
+
+    .einleitung h1 {
+        font-size: clamp(2.4rem, 7vw, 3.5rem);
+    }
+
+    .untertitel {
+        margin-bottom: 0;
+    }
+
+    .vorteile {
+        display: none;
+    }
+
+    .anmeldekarte {
+        max-width: 520px;
+        padding: 2rem 1.5rem;
+    }
+}

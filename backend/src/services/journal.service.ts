@@ -7,8 +7,8 @@ export async function getAllEvents() {
 export async function saveEvent(daten: {
     eventTyp: string;
     produktId?: number;
-    benutzerId?: number;
-    benutzerNachname?: string;
+    lagermitarbeiterId?: number;
+    lagermitarbeiterNachname?: string;
     menge?: number;
     alteMenge?: number;
     neueMenge?: number;

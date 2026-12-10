@@ -1,13 +1,13 @@
 
 import { Produkt } from "../models/produkt.model";
-import { Benutzer } from "../models/benutzer.model";
+import { Lagermitarbeiter } from "../models/lagermitarbeiter.model";
 import { Warenbewegung } from "../models/warenbewegung.model";
 import { sequelize } from "../config/postgres";
 import { eventBus } from "../events/event.bus";
 
 export async function wareneingangBuchen(
     produktId: number,
-    benutzerId: number,
+    lagermitarbeiterId: number,
     menge: number
 ) {
 
@@ -34,17 +34,17 @@ export async function wareneingangBuchen(
             throw new Error("Produkt nicht gefunden");
         }
 
-        const benutzer = await Benutzer.findByPk(benutzerId, { transaction });
+        const lagermitarbeiter = await Lagermitarbeiter.findByPk(lagermitarbeiterId, { transaction });
 
-        if (!benutzer) {
-            throw new Error("Benutzer nicht gefunden");
+        if (!lagermitarbeiter) {
+            throw new Error("Lagermitarbeiter nicht gefunden");
         }
 
         await produkt.increment("produktMenge", { by: menge, transaction });
 
         const warenbewegung = await Warenbewegung.create({
             produktId,
-            benutzerId,
+            lagermitarbeiterId,
             bewegungTyp: "EINGANG",
             menge
         }, { transaction });
@@ -60,7 +60,7 @@ export async function wareneingangBuchen(
     eventBus.emit("WarenbewegungErfasst", {
         eventTyp: "WARENEINGANG",
         produktId,
-        benutzerId,
+        lagermitarbeiterId,
         menge
     });
 
@@ -71,13 +71,13 @@ export async function wareneingangBuchen(
 
 export async function warenausgangBuchen(
     produktId: number,
-    benutzerId: number,
+    lagermitarbeiterId: number,
     menge: number
 ) {
 
     console.log("[WARENAUSGANG] Buchung gestartet", {
         produktId,
-        benutzerId,
+        lagermitarbeiterId,
         menge
     });
 
@@ -101,10 +101,10 @@ export async function warenausgangBuchen(
             throw new Error("Produkt nicht gefunden");
         }
 
-        const benutzer = await Benutzer.findByPk(benutzerId, { transaction });
+        const lagermitarbeiter = await Lagermitarbeiter.findByPk(lagermitarbeiterId, { transaction });
 
-        if (!benutzer) {
-            throw new Error("Benutzer nicht gefunden");
+        if (!lagermitarbeiter) {
+            throw new Error("Lagermitarbeiter nicht gefunden");
         }
 
         if (Number(produkt.get("produktMenge")) < menge) {
@@ -120,7 +120,7 @@ export async function warenausgangBuchen(
 
         const warenbewegung = await Warenbewegung.create({
             produktId,
-            benutzerId,
+            lagermitarbeiterId,
             bewegungTyp: "AUSGANG",
             menge
         }, { transaction });
@@ -136,7 +136,7 @@ export async function warenausgangBuchen(
     eventBus.emit("WarenbewegungErfasst", {
         eventTyp: "WARENAUSGANG",
         produktId,
-        benutzerId,
+        lagermitarbeiterId,
         menge
     });
 

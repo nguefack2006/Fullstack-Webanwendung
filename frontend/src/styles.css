@@ -1,1 +1,19 @@
-/* You can add global styles to this file, and also import other style files */
+@import './styles/farben.css';
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--farbe-hintergrund);
+    color: var(--farbe-dunkel);
+}
+
+button,
+input {
+    font: inherit;
+}

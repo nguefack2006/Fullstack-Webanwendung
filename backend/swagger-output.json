@@ -31,10 +31,10 @@
             "schema": {
               "type": "object",
               "properties": {
-                "benutzerEmail": {
+                "lagermitarbeiterEmail": {
                   "example": "any"
                 },
-                "benutzerPasswort": {
+                "lagermitarbeiterPasswort": {
                   "example": "any"
                 }
               }
@@ -74,19 +74,19 @@
             "schema": {
               "type": "object",
               "properties": {
-                "benutzerId": {
+                "lagermitarbeiterId": {
                   "example": "any"
                 },
-                "benutzerVorname": {
+                "lagermitarbeiterVorname": {
                   "example": "any"
                 },
-                "benutzerNachname": {
+                "lagermitarbeiterNachname": {
                   "example": "any"
                 },
-                "benutzerEmail": {
+                "lagermitarbeiterEmail": {
                   "example": "any"
                 },
-                "benutzerPasswort": {
+                "lagermitarbeiterPasswort": {
                   "example": "any"
                 }
               }
@@ -116,19 +116,19 @@
             "schema": {
               "type": "object",
               "properties": {
-                "benutzerId": {
+                "lagermitarbeiterId": {
                   "example": "any"
                 },
-                "benutzerVorname": {
+                "lagermitarbeiterVorname": {
                   "example": "any"
                 },
-                "benutzerNachname": {
+                "lagermitarbeiterNachname": {
                   "example": "any"
                 },
-                "benutzerEmail": {
+                "lagermitarbeiterEmail": {
                   "example": "any"
                 },
-                "benutzerPasswort": {
+                "lagermitarbeiterPasswort": {
                   "example": "any"
                 }
               }
@@ -338,7 +338,7 @@
                 "produktId": {
                   "example": "any"
                 },
-                "benutzerId": {
+                "lagermitarbeiterId": {
                   "example": "any"
                 },
                 "menge": {
@@ -374,7 +374,7 @@
                 "produktId": {
                   "example": "any"
                 },
-                "benutzerId": {
+                "lagermitarbeiterId": {
                   "example": "any"
                 },
                 "menge": {

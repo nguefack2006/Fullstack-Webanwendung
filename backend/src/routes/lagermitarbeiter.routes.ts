@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import {handleLogin,handleLogout,handleRegisterLagerverwalter,handleCreateLagerassistent} from '../controllers/benutzer.controller';
+import {handleLogin,handleLogout,handleRegisterLagerverwalter,handleCreateLagerassistent} from '../controllers/lagermitarbeiter.controller';
 
 const router = Router();
 

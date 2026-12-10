@@ -1,23 +1,23 @@
 import type { Request, Response, NextFunction } from 'express';
-import { getBenutzerById } from '../models/benutzer.model';
+import { getLagermitarbeiterById } from '../models/lagermitarbeiter.model';
 
-export async function loadBenutzer(
+export async function loadLagermitarbeiter(
     req: Request,
     res: Response,
     next: NextFunction
 ): Promise<void> {
-    const benutzerId = req.session.benutzerId;
+    const lagermitarbeiterId = req.session.lagermitarbeiterId;
 
-    if (benutzerId === undefined) {
+    if (lagermitarbeiterId === undefined) {
         next();
         return;
     }
 
     try {
-        const benutzer = await getBenutzerById(benutzerId);
+        const lagermitarbeiter = await getLagermitarbeiterById(lagermitarbeiterId);
 
-        if (benutzer) {
-            res.locals.benutzer = benutzer.get({ plain: true });
+        if (lagermitarbeiter) {
+            res.locals.lagermitarbeiter = lagermitarbeiter.get({ plain: true });
         }
 
         next();

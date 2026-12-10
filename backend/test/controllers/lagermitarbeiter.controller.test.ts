@@ -1,11 +1,11 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import type { Request, Response } from 'express';
 
-const getBenutzerByEmail = jest.fn<(email: string) => Promise<unknown>>();
+const getLagermitarbeiterByEmail = jest.fn<(email: string) => Promise<unknown>>();
 const compare = jest.fn<(passwort: string, hash: string) => Promise<boolean>>();
 
-jest.doMock('../../src/models/benutzer.model', () => ({
-    getBenutzerByEmail
+jest.doMock('../../src/models/lagermitarbeiter.model', () => ({
+    getLagermitarbeiterByEmail
 }));
 
 jest.doMock('bcrypt', () => ({
@@ -14,45 +14,45 @@ jest.doMock('bcrypt', () => ({
 }));
 
 const { handleLogin } =
-    require('../../src/controllers/benutzer.controller') as
-        typeof import('../../src/controllers/benutzer.controller');
+    require('../../src/controllers/lagermitarbeiter.controller') as
+        typeof import('../../src/controllers/lagermitarbeiter.controller');
 
-describe('BenutzerController', () => {
-    it('meldet den Benutzer an und speichert seine ID in der Sitzung', async () => {
+describe('LagermitarbeiterController', () => {
+    it('meldet den Lagermitarbeiter an und speichert seine ID in der Sitzung', async () => {
         const profil = {
-            benutzerId: 1,
-            benutzerVorname: 'Test',
-            benutzerNachname: 'Verwalter',
-            benutzerEmail: 'test@example.test',
-            benutzerRolle: 'LAGERVERWALTER'
+            lagermitarbeiterId: 1,
+            lagermitarbeiterVorname: 'Test',
+            lagermitarbeiterNachname: 'Verwalter',
+            lagermitarbeiterEmail: 'test@example.test',
+            lagermitarbeiterRolle: 'LAGERVERWALTER'
         };
 
         const konto: Record<string, unknown> = {
             ...profil,
-            benutzerPasswortHash: 'simulierter-hash'
+            lagermitarbeiterPasswortHash: 'simulierter-hash'
         };
 
-        getBenutzerByEmail.mockResolvedValue({
+        getLagermitarbeiterByEmail.mockResolvedValue({
             get: (feld: string) => konto[feld]
         });
         compare.mockResolvedValue(true);
 
         const session = {
-            benutzerId: undefined as number | undefined,
+            lagermitarbeiterId: undefined as number | undefined,
             regenerate: jest.fn((fertig: () => void) => {
-                session.benutzerId = undefined;
+                session.lagermitarbeiterId = undefined;
                 fertig();
             }),
             save: jest.fn((fertig: () => void) => {
-                expect(session.benutzerId).toBe(1);
+                expect(session.lagermitarbeiterId).toBe(1);
                 fertig();
             })
         };
 
         const request = {
             body: {
-                benutzerEmail: profil.benutzerEmail,
-                benutzerPasswort: 'test-passwort'
+                lagermitarbeiterEmail: profil.lagermitarbeiterEmail,
+                lagermitarbeiterPasswort: 'test-passwort'
             },
             session
         };
@@ -68,14 +68,14 @@ describe('BenutzerController', () => {
             response as unknown as Response
         );
 
-        expect(getBenutzerByEmail).toHaveBeenCalledWith(profil.benutzerEmail);
+        expect(getLagermitarbeiterByEmail).toHaveBeenCalledWith(profil.lagermitarbeiterEmail);
         expect(compare).toHaveBeenCalledWith('test-passwort', 'simulierter-hash');
         expect(session.regenerate).toHaveBeenCalledTimes(1);
         expect(session.save).toHaveBeenCalledTimes(1);
         expect(response.status).toHaveBeenCalledWith(200);
         expect(response.json).toHaveBeenCalledWith({
             message: 'Erfolgreich angemeldet.',
-            benutzer: profil
+            lagermitarbeiter: profil
         });
     });
 });

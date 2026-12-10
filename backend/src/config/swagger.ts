@@ -14,7 +14,7 @@ export const swaggerDocument = {
       "name": "Authentifizierung"
     },
     {
-      "name": "Benutzer"
+      "name": "Lagermitarbeiter"
     },
     {
       "name": "Produkte"
@@ -49,28 +49,28 @@ export const swaggerDocument = {
       "AccountRequest": {
         "type": "object",
         "required": [
-          "benutzerVorname",
-          "benutzerNachname",
-          "benutzerEmail",
-          "benutzerPasswort"
+          "lagermitarbeiterVorname",
+          "lagermitarbeiterNachname",
+          "lagermitarbeiterEmail",
+          "lagermitarbeiterPasswort"
         ],
         "properties": {
-          "benutzerVorname": {
+          "lagermitarbeiterVorname": {
             "type": "string",
             "minLength": 1,
             "maxLength": 255
           },
-          "benutzerNachname": {
+          "lagermitarbeiterNachname": {
             "type": "string",
             "minLength": 1,
             "maxLength": 255
           },
-          "benutzerEmail": {
+          "lagermitarbeiterEmail": {
             "type": "string",
             "minLength": 1,
             "maxLength": 255
           },
-          "benutzerPasswort": {
+          "lagermitarbeiterPasswort": {
             "type": "string",
             "writeOnly": true,
             "minLength": 1
@@ -81,39 +81,39 @@ export const swaggerDocument = {
         "type": "object",
         "required": [
           "message",
-          "benutzerId"
+          "lagermitarbeiterId"
         ],
         "properties": {
           "message": {
             "type": "string"
           },
-          "benutzerId": {
+          "lagermitarbeiterId": {
             "type": "integer",
             "minimum": 1,
             "maximum": 2147483647
           }
         }
       },
-      "Benutzer": {
+      "Lagermitarbeiter": {
         "type": "object",
         "required": [
 
-          "benutzerVorname",
-          "benutzerNachname",
-          "benutzerEmail",
-          "benutzerRolle"
+          "lagermitarbeiterVorname",
+          "lagermitarbeiterNachname",
+          "lagermitarbeiterEmail",
+          "lagermitarbeiterRolle"
         ],
         "properties": {
-          "benutzerVorname": {
+          "lagermitarbeiterVorname": {
             "type": "string"
           },
-          "benutzerNachname": {
+          "lagermitarbeiterNachname": {
             "type": "string"
           },
-          "benutzerEmail": {
+          "lagermitarbeiterEmail": {
             "type": "string"
           },
-          "benutzerRolle": {
+          "lagermitarbeiterRolle": {
             "type": "string",
             "enum": [
               "LAGERVERWALTER",
@@ -125,15 +125,15 @@ export const swaggerDocument = {
       "LoginRequest": {
         "type": "object",
         "required": [
-          "benutzerEmail",
-          "benutzerPasswort"
+          "lagermitarbeiterEmail",
+          "lagermitarbeiterPasswort"
         ],
         "properties": {
-          "benutzerEmail": {
+          "lagermitarbeiterEmail": {
             "type": "string",
             "minLength": 1
           },
-          "benutzerPasswort": {
+          "lagermitarbeiterPasswort": {
             "type": "string",
             "minLength": 1,
             "writeOnly": true
@@ -144,14 +144,14 @@ export const swaggerDocument = {
         "type": "object",
         "required": [
           "message",
-          "benutzer"
+          "lagermitarbeiter"
         ],
         "properties": {
           "message": {
             "type": "string"
           },
-          "benutzer": {
-            "$ref": "#/components/schemas/Benutzer"
+          "lagermitarbeiter": {
+            "$ref": "#/components/schemas/Lagermitarbeiter"
           }
         }
       },
@@ -240,7 +240,7 @@ export const swaggerDocument = {
           "produktId": {
             "type": "integer"
           },
-          "benutzerId": {
+          "lagermitarbeiterId": {
             "type": "integer"
           },
           "bewegungTyp": {
@@ -352,7 +352,7 @@ export const swaggerDocument = {
             }
           },
           "409": {
-            "description": "Benutzer-ID oder E-Mail-Adresse bereits vergeben",
+            "description": "Lagermitarbeiter-ID oder E-Mail-Adresse bereits vergeben",
             "content": {
               "application/json": {
                 "schema": {
@@ -373,10 +373,10 @@ export const swaggerDocument = {
                 "$ref": "#/components/schemas/AccountRequest"
               },
               "example": {
-                "benutzerVorname": "Test",
-                "benutzerNachname": "Verwalter",
-                "benutzerEmail": "swagger.verwalter@example.test",
-                "benutzerPasswort": "SwaggerTest-2026!"
+                "lagermitarbeiterVorname": "Test",
+                "lagermitarbeiterNachname": "Verwalter",
+                "lagermitarbeiterEmail": "swagger.verwalter@example.test",
+                "lagermitarbeiterPasswort": "SwaggerTest-2026!"
               }
             }
           }
@@ -440,8 +440,8 @@ export const swaggerDocument = {
                 "$ref": "#/components/schemas/LoginRequest"
               },
               "example": {
-                "benutzerEmail": "swagger.verwalter@example.test",
-                "benutzerPasswort": "SwaggerTest-2026!"
+                "lagermitarbeiterEmail": "swagger.verwalter@example.test",
+                "lagermitarbeiterPasswort": "SwaggerTest-2026!"
               }
             }
           }
@@ -476,7 +476,7 @@ export const swaggerDocument = {
       "post": {
         "summary": "Lagerassistent anlegen",
         "tags": [
-          "Benutzer"
+          "Lagermitarbeiter"
         ],
         "security": [
           {
@@ -525,7 +525,7 @@ export const swaggerDocument = {
             }
           },
           "409": {
-            "description": "Benutzer-ID oder E-Mail-Adresse bereits vergeben",
+            "description": "Lagermitarbeiter-ID oder E-Mail-Adresse bereits vergeben",
             "content": {
               "application/json": {
                 "schema": {
@@ -546,10 +546,10 @@ export const swaggerDocument = {
                 "$ref": "#/components/schemas/AccountRequest"
               },
               "example": {
-                "benutzerVorname": "Test",
-                "benutzerNachname": "Assistent",
-                "benutzerEmail": "swagger.assistent@example.test",
-                "benutzerPasswort": "SwaggerTest-2026!"
+                "lagermitarbeiterVorname": "Test",
+                "lagermitarbeiterNachname": "Assistent",
+                "lagermitarbeiterEmail": "swagger.assistent@example.test",
+                "lagermitarbeiterPasswort": "SwaggerTest-2026!"
               }
             }
           }
@@ -1250,7 +1250,7 @@ export const swaggerDocument = {
                     properties: {
                       eventTyp: { type: "string" },
                       produktId: { type: "integer" },
-                      benutzerId: { type: "integer" },
+                      lagermitarbeiterId: { type: "integer" },
                       menge: { type: "number" },
                       zeitpunkt: {
                         type: "string",

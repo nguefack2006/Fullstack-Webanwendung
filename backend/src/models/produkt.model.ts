@@ -1,6 +1,6 @@
 import { DataTypes, Op } from 'sequelize';
 import { sequelize } from '../config/postgres';
-import { Benutzer } from './benutzer.model';
+import { Lagermitarbeiter } from './lagermitarbeiter.model';
 
 
 const Produkt = sequelize.define('produkt', {
@@ -32,8 +32,8 @@ const Produkt = sequelize.define('produkt', {
         type: DataTypes.INTEGER,
         allowNull: false,
         references: {
-            model: Benutzer,
-            key: 'benutzerId'
+            model: Lagermitarbeiter,
+            key: 'lagermitarbeiterId'
         },
         onDelete: 'RESTRICT'
     }

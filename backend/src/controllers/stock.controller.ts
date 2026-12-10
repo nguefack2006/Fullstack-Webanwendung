@@ -4,15 +4,15 @@ import { Request, Response } from 'express';
 export async function buchenWareneingang(req: Request, res: Response) {
     try {
         const { produktId, menge } = req.body;
-        const benutzerId = req.session.benutzerId;
+        const lagermitarbeiterId = req.session.lagermitarbeiterId;
 
-        if (benutzerId === undefined) {
+        if (lagermitarbeiterId === undefined) {
             return res.status(401).json({
                 error: 'Bitte zuerst anmelden'
             });
         }
 
-        const warenbewegung = await wareneingangBuchen(produktId, benutzerId, menge);
+        const warenbewegung = await wareneingangBuchen(produktId, lagermitarbeiterId, menge);
 
         res.status(201).json(warenbewegung);
     } catch (error) {
@@ -28,15 +28,15 @@ export async function buchenWareneingang(req: Request, res: Response) {
 export async function buchenWarenausgang(req: Request, res: Response) {
     try {
         const { produktId, menge } = req.body;
-        const benutzerId = req.session.benutzerId;
+        const lagermitarbeiterId = req.session.lagermitarbeiterId;
 
-        if (benutzerId === undefined) {
+        if (lagermitarbeiterId === undefined) {
             return res.status(401).json({
                 error: 'Bitte zuerst anmelden'
             });
         }
 
-        const warenbewegung = await warenausgangBuchen(produktId, benutzerId, menge);
+        const warenbewegung = await warenausgangBuchen(produktId, lagermitarbeiterId, menge);
 
         res.status(201).json(warenbewegung);
     } catch (error) {

@@ -1,10 +1,9 @@
-// import { Trim } from './../../node_modules/@sinclair/typebox/build/cjs/type/helpers/helpers.d';
+
 import { alleProdukte, produktById, searchProdukteByName } from "../services/produkt.service";
 import type { Request, Response } from 'express';
 import { UniqueConstraintError } from 'sequelize';
 import { createProdukt, updateProdukt, deleteProdukt } from '../models/produkt.model';
 import { eventBus } from "../events/event.bus";
-import { getBenutzerById } from "../models/benutzer.model";
 
 export async function getAllProdukte(req: Request, res: Response) {
     try {
@@ -66,14 +65,14 @@ export async function suchProdukteByName(req: Request, res: Response) {
 
 
 export async function handleCreateProdukt(req: Request, res: Response): Promise<void> {
-    const benutzer = res.locals.benutzer;
+    const lagermitarbeiter = res.locals.lagermitarbeiter;
 
-    if (!benutzer) {
+    if (!lagermitarbeiter) {
         res.status(401).json({ message: 'Bitte anmelden.' });
         return;
     }
 
-    if (benutzer.benutzerRolle !== 'LAGERVERWALTER') {
+    if (lagermitarbeiter.lagermitarbeiterRolle !== 'LAGERVERWALTER') {
         res.status(403).json({ message: 'Keine Berechtigung.' });
         return;
     }
@@ -92,7 +91,7 @@ export async function handleCreateProdukt(req: Request, res: Response): Promise<
         const produkt = await createProdukt({
             produktName: produktName.trim(),
             produktBeschreibung: produktBeschreibung.trim(),
-            erstelltVon: benutzer.benutzerId
+            erstelltVon: lagermitarbeiter.lagermitarbeiterId
         });
 
         eventBus.emit("Produktangelegt", {
@@ -115,14 +114,14 @@ export async function handleUpdateProdukt(
     req: Request,
     res: Response
 ): Promise<void> {
-    const benutzer = res.locals.benutzer;
+    const lagermitarbeiter = res.locals.lagermitarbeiter;
 
-    if (!benutzer) {
+    if (!lagermitarbeiter) {
         res.status(401).json({ message: 'Bitte anmelden.' });
         return;
     }
 
-    if (benutzer.benutzerRolle !== 'LAGERVERWALTER') {
+    if (lagermitarbeiter.lagermitarbeiterRolle !== 'LAGERVERWALTER') {
         res.status(403).json({ message: 'Keine Berechtigung.' });
         return;
     }
@@ -227,14 +226,14 @@ export async function handleDeleteProdukt(
     req: Request,
     res: Response
 ): Promise<void> {
-    const benutzer = res.locals.benutzer;
+    const lagermitarbeiter = res.locals.lagermitarbeiter;
 
-    if (!benutzer) {
+    if (!lagermitarbeiter) {
         res.status(401).json({ message: 'Bitte anmelden.' });
         return;
     }
 
-    if (benutzer.benutzerRolle !== 'LAGERVERWALTER') {
+    if (lagermitarbeiter.lagermitarbeiterRolle !== 'LAGERVERWALTER') {
         res.status(403).json({ message: 'Keine Berechtigung.' });
         return;
     }
