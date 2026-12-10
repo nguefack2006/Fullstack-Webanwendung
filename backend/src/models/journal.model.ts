@@ -3,8 +3,8 @@ import mongoose from "mongoose";
 const journalSchema = new mongoose.Schema({
     eventTyp: String,
     produktId: Number,
-    benutzerId: Number,
-    benutzerNachname: String,
+    lagermitarbeiterId: Number,
+    lagermitarbeiterNachname: String,
     menge: Number,
     alteMenge: Number,
     neueMenge: Number,

@@ -1,0 +1,74 @@
+<h1>Konto erstellen</h1>
+
+@if (erfolg()) {
+    <p role="status">{{ erfolg() }}</p>
+} @else {
+    <form [formGroup]="formular" (ngSubmit)="registrieren()">
+        <div>
+            <label for="vorname">Vorname</label>
+            <input
+                id="vorname"
+                type="text"
+                autocomplete="given-name"
+                formControlName="lagermitarbeiterVorname"
+                maxlength="255"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="nachname">Nachname</label>
+            <input
+                id="nachname"
+                type="text"
+                autocomplete="family-name"
+                formControlName="lagermitarbeiterNachname"
+                maxlength="255"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="email">E-Mail-Adresse</label>
+            <input
+                id="email"
+                type="email"
+                autocomplete="email"
+                formControlName="lagermitarbeiterEmail"
+                maxlength="255"
+                required
+            >
+
+            @if (
+                formular.controls.lagermitarbeiterEmail.invalid &&
+                formular.controls.lagermitarbeiterEmail.touched
+            ) {
+                <p>Bitte geben Sie eine gültige E-Mail-Adresse ein.</p>
+            }
+        </div>
+
+        <div>
+            <label for="passwort">Passwort</label>
+            <input
+                id="passwort"
+                type="password"
+                autocomplete="new-password"
+                formControlName="lagermitarbeiterPasswort"
+                required
+            >
+        </div>
+
+        <button type="submit" [disabled]="formular.invalid || laedt()">
+            {{ laedt() ? 'Registrierung läuft …' : 'Konto erstellen' }}
+        </button>
+    </form>
+}
+
+@if (fehler()) {
+    <p role="alert">{{ fehler() }}</p>
+}
+
+<p>
+    Haben Sie bereits ein Konto?
+    <a routerLink="/anmelden">Anmelden</a>
+</p>

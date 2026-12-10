@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express';
 import bcrypt from 'bcrypt';
-import { Benutzer, getBenutzerByEmail } from '../models/benutzer.model';
-import { erstelleBenutzerKonto } from '../services/benutzer.service';
+import { getLagermitarbeiterByEmail } from '../models/lagermitarbeiter.model';
+import {erstelleLagermitarbeiterKonto,LagerverwalterExistiertError} from '../services/lagermitarbeiter.service';
 import { UniqueConstraintError, ValidationError } from 'sequelize';
 import { eventBus } from '../events/event.bus';
 
@@ -9,13 +9,13 @@ export async function handleLogin(
     req: Request,
     res: Response
 ): Promise<void> {
-    const { benutzerEmail, benutzerPasswort } = req.body ?? {};
+    const { lagermitarbeiterEmail, lagermitarbeiterPasswort } = req.body ?? {};
 
     if (
-        typeof benutzerEmail !== 'string' ||
-        !benutzerEmail.trim() ||
-        typeof benutzerPasswort !== 'string' ||
-        !benutzerPasswort
+        typeof lagermitarbeiterEmail !== 'string' ||
+        !lagermitarbeiterEmail.trim() ||
+        typeof lagermitarbeiterPasswort !== 'string' ||
+        !lagermitarbeiterPasswort
     ) {
         res.status(400).json({
             message: 'Bitte E-Mail-Adresse und Passwort eingeben.'
@@ -23,23 +23,23 @@ export async function handleLogin(
         return;
     }
 
-    const benutzer = await getBenutzerByEmail(benutzerEmail.trim());
+    const lagermitarbeiter = await getLagermitarbeiterByEmail(lagermitarbeiterEmail.trim());
 
-    if (!benutzer) {
+    if (!lagermitarbeiter) {
         res.status(401).json({
             message: 'Ungültige Anmeldedaten.'
         });
         return;
     }
 
-    const passwortHash = benutzer.get('benutzerPasswortHash');
+    const passwortHash = lagermitarbeiter.get('lagermitarbeiterPasswortHash');
 
     if (typeof passwortHash !== 'string') {
-        throw new Error('Passwort-Hash des Benutzers fehlt.');
+        throw new Error('Passwort-Hash des Lagermitarbeiters fehlt.');
     }
 
     const passwortIstGueltig = await bcrypt.compare(
-        benutzerPasswort,
+        lagermitarbeiterPasswort,
         passwortHash
     );
 
@@ -50,10 +50,10 @@ export async function handleLogin(
         return;
     }
 
-    const benutzerId = benutzer.get('benutzerId');
+    const lagermitarbeiterId = lagermitarbeiter.get('lagermitarbeiterId');
 
-    if (typeof benutzerId !== 'number') {
-        throw new Error('Ungültige Benutzer-ID.');
+    if (typeof lagermitarbeiterId !== 'number') {
+        throw new Error('Ungültige Lagermitarbeiter-ID.');
     }
 
     await new Promise<void>((resolve, reject) => {
@@ -67,7 +67,7 @@ export async function handleLogin(
         });
     });
 
-    req.session.benutzerId = benutzerId;
+    req.session.lagermitarbeiterId = lagermitarbeiterId;
 
     await new Promise<void>((resolve, reject) => {
         req.session.save((error) => {
@@ -80,19 +80,19 @@ export async function handleLogin(
         });
     });
 
-    eventBus.emit("BenutzerAngemeldet", {
-        eventTyp: "BENUTZER_ANGEMELDET",
-        benutzerId,
-        benutzerNachname: benutzer.get("benutzerNachname")
+    eventBus.emit("LagermitarbeiterAngemeldet", {
+        eventTyp: "LAGERMITARBEITER_ANGEMELDET",
+        lagermitarbeiterId,
+        lagermitarbeiterNachname: lagermitarbeiter.get("lagermitarbeiterNachname")
     });
     res.status(200).json({
         message: 'Erfolgreich angemeldet.',
-        benutzer: {
-            benutzerId,
-            benutzerVorname: benutzer.get('benutzerVorname'),
-            benutzerNachname: benutzer.get('benutzerNachname'),
-            benutzerEmail: benutzer.get('benutzerEmail'),
-            benutzerRolle: benutzer.get('benutzerRolle')
+        lagermitarbeiter: {
+            lagermitarbeiterId,
+            lagermitarbeiterVorname: lagermitarbeiter.get('lagermitarbeiterVorname'),
+            lagermitarbeiterNachname: lagermitarbeiter.get('lagermitarbeiterNachname'),
+            lagermitarbeiterEmail: lagermitarbeiter.get('lagermitarbeiterEmail'),
+            lagermitarbeiterRolle: lagermitarbeiter.get('lagermitarbeiterRolle')
         }
     });
 }
@@ -102,7 +102,7 @@ export function handleLogout(
     res: Response,
     next: NextFunction
 ): void {
-    const benutzer = res.locals.benutzer;
+    const lagermitarbeiter = res.locals.lagermitarbeiter;
     req.session.destroy((error) => {
         if (error) {
             next(error);
@@ -116,11 +116,11 @@ export function handleLogout(
             sameSite: 'lax'
         });
         
-        if (benutzer) {
-            eventBus.emit("BenutzerAbgemeldet", {
-                eventTyp: "BENUTZER_ABGEMELDET",
-                benutzerId: benutzer.benutzerId,
-                benutzerNachname: benutzer.benutzerNachname
+        if (lagermitarbeiter) {
+            eventBus.emit("LagermitarbeiterAbgemeldet", {
+                eventTyp: "LAGERMITARBEITER_ABGEMELDET",
+                lagermitarbeiterId: lagermitarbeiter.lagermitarbeiterId,
+                lagermitarbeiterNachname: lagermitarbeiter.lagermitarbeiterNachname
             });
         }
 
@@ -136,17 +136,17 @@ export async function handleRegisterLagerverwalter(
     next: NextFunction
 ): Promise<void> {
     const {
-        benutzerVorname,
-        benutzerNachname,
-        benutzerEmail,
-        benutzerPasswort
+        lagermitarbeiterVorname,
+        lagermitarbeiterNachname,
+        lagermitarbeiterEmail,
+        lagermitarbeiterPasswort
     } = req.body ?? {};
 
 
     const texte = [
-        benutzerVorname,
-        benutzerNachname,
-        benutzerEmail
+        lagermitarbeiterVorname,
+        lagermitarbeiterNachname,
+        lagermitarbeiterEmail
     ];
 
     if (
@@ -163,9 +163,9 @@ export async function handleRegisterLagerverwalter(
     }
 
     if (
-        typeof benutzerPasswort !== 'string' ||
-        !benutzerPasswort.trim() ||
-        Buffer.byteLength(benutzerPasswort, 'utf8') > 72
+        typeof lagermitarbeiterPasswort !== 'string' ||
+        !lagermitarbeiterPasswort.trim() ||
+        Buffer.byteLength(lagermitarbeiterPasswort, 'utf8') > 72
     ) {
         res.status(400).json({
             message: 'Ungültiges Passwort.'
@@ -174,46 +174,41 @@ export async function handleRegisterLagerverwalter(
     }
 
     try {
-        const vorhandenerLagerverwalter = await Benutzer.findOne({
-            where: { benutzerRolle: 'LAGERVERWALTER' },
-            attributes: ['benutzerId']
-        });
-
-        if (vorhandenerLagerverwalter) {
-            res.status(409).json({
-                message: 'Ein Lagerverwalterkonto existiert bereits. Bitte melden Sie sich an.'
-            });
-            return;
-        }
-        const neueBenutzerId = await erstelleBenutzerKonto({
-            benutzerVorname,
-            benutzerNachname,
-            benutzerEmail,
-            benutzerPasswort
+        const neueLagermitarbeiterId = await erstelleLagermitarbeiterKonto({
+            lagermitarbeiterVorname,
+            lagermitarbeiterNachname,
+            lagermitarbeiterEmail,
+            lagermitarbeiterPasswort
         }, 'LAGERVERWALTER');
 
         eventBus.emit("Verwalterregistriert", {
             eventTyp: "VERWALTER_REGISTRIERT",
-            benutzerId: neueBenutzerId,
-            benutzerNachname: benutzerNachname.trim()
+            lagermitarbeiterId: neueLagermitarbeiterId,
+            lagermitarbeiterNachname: lagermitarbeiterNachname.trim()
         });
         res.status(201).json({
             message: 'Konto erfolgreich erstellt.',
-            benutzerId: neueBenutzerId
+            lagermitarbeiterId: neueLagermitarbeiterId
         });
 
         
 
     } catch (error) {
+        if (error instanceof LagerverwalterExistiertError) {
+            res.status(409).json({
+                message: error.message
+            });
+            return;
+        }
         if (error instanceof UniqueConstraintError) {
             res.status(409).json({
-                message: 'Benutzer-ID oder E-Mail-Adresse bereits vergeben.'
+                message: 'Lagermitarbeiter-ID oder E-Mail-Adresse bereits vergeben.'
             });
             return;
         }
         if (
             error instanceof ValidationError &&
-            error.errors.some(eintrag => eintrag.path === 'benutzerEmail')
+            error.errors.some(eintrag => eintrag.path === 'lagermitarbeiterEmail')
         ) {
             res.status(400).json({ message: 'Ungültige E-Mail-Adresse.' });
             return;
@@ -228,16 +223,16 @@ export async function handleCreateLagerassistent(
     res: Response,
     next: NextFunction
 ): Promise<void> {
-    const benutzer = res.locals.benutzer;
+    const lagermitarbeiter = res.locals.lagermitarbeiter;
 
-    if (!benutzer) {
+    if (!lagermitarbeiter) {
         res.status(401).json({
             message: 'Bitte anmelden.'
         });
         return;
     }
 
-    if (benutzer.benutzerRolle !== 'LAGERVERWALTER') {
+    if (lagermitarbeiter.lagermitarbeiterRolle !== 'LAGERVERWALTER') {
         res.status(403).json({
             message: 'Keine Berechtigung.'
         });
@@ -245,17 +240,17 @@ export async function handleCreateLagerassistent(
     }
 
     const {
-        benutzerVorname,
-        benutzerNachname,
-        benutzerEmail,
-        benutzerPasswort
+        lagermitarbeiterVorname,
+        lagermitarbeiterNachname,
+        lagermitarbeiterEmail,
+        lagermitarbeiterPasswort
     } = req.body ?? {};
 
 
     const texte = [
-        benutzerVorname,
-        benutzerNachname,
-        benutzerEmail
+        lagermitarbeiterVorname,
+        lagermitarbeiterNachname,
+        lagermitarbeiterEmail
     ];
 
     if (
@@ -272,9 +267,9 @@ export async function handleCreateLagerassistent(
     }
 
     if (
-        typeof benutzerPasswort !== 'string' ||
-        !benutzerPasswort.trim() ||
-        Buffer.byteLength(benutzerPasswort, 'utf8') > 72
+        typeof lagermitarbeiterPasswort !== 'string' ||
+        !lagermitarbeiterPasswort.trim() ||
+        Buffer.byteLength(lagermitarbeiterPasswort, 'utf8') > 72
     ) {
         res.status(400).json({
             message: 'Ungültiges Passwort.'
@@ -283,33 +278,33 @@ export async function handleCreateLagerassistent(
     }
 
     try {
-        const neueBenutzerId = await erstelleBenutzerKonto({
-            benutzerVorname,
-            benutzerNachname,
-            benutzerEmail,
-            benutzerPasswort
+        const neueLagermitarbeiterId = await erstelleLagermitarbeiterKonto({
+            lagermitarbeiterVorname,
+            lagermitarbeiterNachname,
+            lagermitarbeiterEmail,
+            lagermitarbeiterPasswort
         }, 'LAGERASSISTENT');
 
          eventBus.emit("Assistentregistriert", {
             eventTyp: "ASSISTENT_REGISTRIERT",
-            benutzerId: neueBenutzerId,
-            benutzerNachname: benutzerNachname.trim()
+            lagermitarbeiterId: neueLagermitarbeiterId,
+            lagermitarbeiterNachname: lagermitarbeiterNachname.trim()
         });
 
         res.status(201).json({
             message: 'Lagerassistent erfolgreich erstellt.',
-            benutzerId: neueBenutzerId
+            lagermitarbeiterId: neueLagermitarbeiterId
         });
     } catch (error) {
         if (error instanceof UniqueConstraintError) {
             res.status(409).json({
-                message: 'Benutzer-ID oder E-Mail-Adresse bereits vergeben.'
+                message: 'Lagermitarbeiter-ID oder E-Mail-Adresse bereits vergeben.'
             });
             return;
         }
         if (
             error instanceof ValidationError &&
-            error.errors.some(eintrag => eintrag.path === 'benutzerEmail')
+            error.errors.some(eintrag => eintrag.path === 'lagermitarbeiterEmail')
         ) {
             res.status(400).json({ message: 'Ungültige E-Mail-Adresse.' });
             return;

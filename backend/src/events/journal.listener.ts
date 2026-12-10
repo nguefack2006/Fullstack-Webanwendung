@@ -9,7 +9,7 @@ eventBus.on("WarenbewegungErfasst", async (daten) => {
     }
 });
 
-eventBus.on("BenutzerAngemeldet", async (daten) => {
+eventBus.on("LagermitarbeiterAngemeldet", async (daten) => {
     try {
         await saveEvent(daten);
         console.log("Anmeldung gespeichert");
@@ -18,10 +18,10 @@ eventBus.on("BenutzerAngemeldet", async (daten) => {
     }
 });
 
-eventBus.on("BenutzerAbgemeldet",async (daten) => {
+eventBus.on("LagermitarbeiterAbgemeldet",async (daten) => {
     try{
         await saveEvent(daten);
-        console.log("Benutzer abgemeldet");
+        console.log("Lagermitarbeiter abgemeldet");
     } catch(error) {
         console.error(error);
     }

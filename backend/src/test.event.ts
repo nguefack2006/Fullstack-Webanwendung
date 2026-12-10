@@ -8,7 +8,7 @@ async function test() {
     eventBus.emit("WarenbewegungErfasst", {
         eventTyp: "WARENEINGANG",
         produktId: 6,
-        benutzerId: 23,
+        lagermitarbeiterId: 23,
         menge: 10
     });
 

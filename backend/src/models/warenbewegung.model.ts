@@ -1,6 +1,6 @@
 import { DataTypes } from 'sequelize';
 import { sequelize } from '../config/postgres';
-import { Benutzer } from './benutzer.model';
+import { Lagermitarbeiter } from './lagermitarbeiter.model';
 import { Produkt } from './produkt.model';
 
 const Warenbewegung = sequelize.define('warenbewegung', {
@@ -21,12 +21,12 @@ const Warenbewegung = sequelize.define('warenbewegung', {
         onDelete: 'RESTRICT'
     },
 
-    benutzerId: {
+    lagermitarbeiterId: {
         type: DataTypes.INTEGER,
         allowNull: false,
         references: {
-            model: Benutzer,
-            key: 'benutzerId'
+            model: Lagermitarbeiter,
+            key: 'lagermitarbeiterId'
         },
         onDelete: 'RESTRICT'
     },
